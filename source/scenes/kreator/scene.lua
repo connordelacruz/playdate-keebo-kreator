@@ -6,15 +6,16 @@ class('KreatorScene', {
 }).extends('Scene')
 
 
+-- TODO: make dynamic: add a menu to cycle thru parts and update sprites
+
 function KreatorScene:init()
     -- Load keebo parts tables
     self.headsTable = gfx.imagetable.new('images/parts/heads')
     self.eyesTable = gfx.imagetable.new('images/parts/eyes')
     self.mouthsTable = gfx.imagetable.new('images/parts/mouths')
+
     -- Randomize indexes for starting parts
-    self.headIndex = math.random(#self.headsTable)
-    self.eyesIndex = math.random(#self.eyesTable)
-    self.mouthIndex = math.random(#self.mouthsTable)
+    self:randomizePartsIndexes()
     -- Initialize parts sprite objects
     self.headSprite = gfx.sprite.new(self.headsTable[self.headIndex])
     self.eyesSprite = gfx.sprite.new(self.eyesTable[self.eyesIndex])
@@ -39,5 +40,31 @@ function KreatorScene:init()
     self.mouthSprite:add()
 end
 
--- TODO: sprite objects with z-indexes for head, eyes, mouth, image set based on part indexes
--- TODO: make dynamic: add a menu to cycle thru parts and update sprites
+
+function KreatorScene:update()
+    -- Randomize parts on A press
+    if pd.buttonJustPressed(pd.kButtonA) then
+        self:randomizePartsIndexes()
+        self:updatePartsSprites()
+    end
+end
+
+-- --------------------------------------------------------------------------------
+-- Helpers
+-- --------------------------------------------------------------------------------
+
+
+-- Randomize parts indexes
+function KreatorScene:randomizePartsIndexes()
+    self.headIndex = math.random(#self.headsTable)
+    self.eyesIndex = math.random(#self.eyesTable)
+    self.mouthIndex = math.random(#self.mouthsTable)
+end
+
+
+-- Set parts sprite images based on parts indexes
+function KreatorScene:updatePartsSprites()
+    self.headSprite:setImage(self.headsTable[self.headIndex])
+    self.eyesSprite:setImage(self.eyesTable[self.eyesIndex])
+    self.mouthSprite:setImage(self.mouthsTable[self.mouthIndex])
+end
