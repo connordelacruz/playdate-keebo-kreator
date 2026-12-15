@@ -39,5 +39,8 @@ EVENT_TYPES = {}
 -- Z-Index Values
 -- --------------------------------------------------------------------------------
 Z_INDEX = {
-    -- Define common z-index vals here
+    -- Keebo
+    KEEBO_EYES  = 1200,
+    KEEBO_MOUTH = 1100,
+    KEEBO_HEAD  = 1000,
 }
