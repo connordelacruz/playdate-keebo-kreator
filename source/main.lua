@@ -81,13 +81,12 @@ local gfx <const> = pd.graphics
 -- ===============================================================================
 -- Global enum of scenes
 SCENES = {
-    -- Placeholder scene included with library, remove when actual scenes are implemented
-    placeholder = PlaceholderScene,
+    kreator = KreatorScene,
 }
 -- Scene Manager
 SCENE_MANAGER = SceneManager()
 -- Load initial scene
-SCENE_MANAGER:loadInitialScene(SCENES.placeholder)
+SCENE_MANAGER:loadInitialScene(SCENES.kreator)
 
 -- ===============================================================================
 -- Setup

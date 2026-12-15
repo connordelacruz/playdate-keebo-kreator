@@ -1,1 +1,1 @@
--- Add imports for scenes here
+import 'scenes/kreator/scene'
