@@ -25,8 +25,11 @@ import 'util/core/__init__'
 -- import 'util/data'
 -- import 'util/music'
 -- import 'util/screenshake'
+
+
 -- ===============================================================================
 -- Debug
+--
 -- Initializing before game imports to allow conditional importing of test code,
 -- E.g.:
 -- if DEBUG_MANAGER.enabled then
@@ -48,17 +51,21 @@ DEBUG_MANAGER = DebugManager(kDebugFlagNames)
 -- --------------------------------------------------------------------------------
 -- Verbose logging.
 DEBUG_MANAGER:setFlag('verbose')
+
+
 -- ===============================================================================
 -- Game Imports
 -- ===============================================================================
 -- Scenes
 import 'scenes/__init__'
 
+
 -- ===============================================================================
 -- Playdate Constants
 -- ===============================================================================
 local pd <const> = playdate
 local gfx <const> = pd.graphics
+
 
 -- ===============================================================================
 -- Utility Objects
@@ -76,6 +83,7 @@ local gfx <const> = pd.graphics
 -- Screen Shaker
 -- SCREEN_SHAKE = ScreenShake()
 
+
 -- ===============================================================================
 -- Scenes
 -- ===============================================================================
@@ -88,6 +96,7 @@ SCENE_MANAGER = SceneManager()
 -- Load initial scene
 SCENE_MANAGER:loadInitialScene(SCENES.kreator)
 
+
 -- ===============================================================================
 -- Setup
 -- ===============================================================================
@@ -96,6 +105,7 @@ local function setup()
 end
 
 setup()
+
 
 -- ===============================================================================
 -- Game Loop
