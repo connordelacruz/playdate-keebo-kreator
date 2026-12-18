@@ -14,6 +14,7 @@ function KreatorScene:init()
     self.eyesTable = gfx.imagetable.new('images/parts/eyes')
     self.mouthsTable = gfx.imagetable.new('images/parts/mouths')
     self.feetTable = gfx.imagetable.new('images/parts/feet')
+    self.hatsTable = gfx.imagetable.new('images/parts/hats')
 
     -- Randomize indexes for starting parts
     self:randomizePartsIndexes()
@@ -23,8 +24,10 @@ function KreatorScene:init()
     self.mouthSprite = gfx.sprite.new(self.mouthsTable[self.mouthIndex])
     self.rightFootSprite = gfx.sprite.new(self.feetTable[self.footIndex])
     -- NOTE: left foot created below as a copy of right foot sprite (after setting common properties)
+    self.hatSprite = gfx.sprite.new(self.hatsTable[self.hatIndex])
 
     -- Position sprites and add them
+
     -- Head at center of screen
     self.headSprite:setZIndex(Z_INDEX.KEEBO_HEAD)
     self.headSprite:moveTo(SCREEN_CENTER_X, SCREEN_CENTER_Y)
@@ -59,6 +62,11 @@ function KreatorScene:init()
     self.rightFootSprite:moveTo(self.headSprite.x + (marginBetweenFeet // 2), headBottomEdgeY)
     self.leftFootSprite:add()
     self.rightFootSprite:add()
+    -- Hat Positioned on top of head, with 16px overflow on the bottom that will go behind the head sprite
+    self.hatSprite:setZIndex(Z_INDEX.KEEBO_HAT)
+    local headTopEdgeY = self.headSprite.y - (self.headSprite.height // 2)
+    self.hatSprite:moveTo(self.headSprite.x, headTopEdgeY)
+    self.hatSprite:add()
 end
 
 
@@ -81,6 +89,7 @@ function KreatorScene:randomizePartsIndexes()
     self.eyesIndex = math.random(#self.eyesTable)
     self.mouthIndex = math.random(#self.mouthsTable)
     self.footIndex = math.random(#self.feetTable)
+    self.hatIndex = math.random(#self.hatsTable)
 end
 
 
@@ -92,4 +101,5 @@ function KreatorScene:updatePartsSprites()
     self.rightFootSprite:setImage(self.feetTable[self.footIndex])
     self.leftFootSprite:setImage(self.feetTable[self.footIndex])
     self.leftFootSprite:setImageFlip(gfx.kImageFlippedX)
+    self.hatSprite:setImage(self.hatsTable[self.hatIndex])
 end
