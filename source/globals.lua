@@ -43,4 +43,5 @@ Z_INDEX = {
     KEEBO_EYES  = 1200,
     KEEBO_MOUTH = 1100,
     KEEBO_HEAD  = 1000,
+    KEEBO_FEET  =  900,
 }
