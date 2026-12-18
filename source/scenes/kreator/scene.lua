@@ -41,19 +41,19 @@ function KreatorScene:init()
     -- TODO: +/- 1 px for head mouth? Need to ensure it's within the 40x40 center rect
     self.mouthSprite:moveTo(self.headSprite:getPosition())
     self.mouthSprite:add()
-    -- Feet positioned below head, top 8 px are expected to overflow behind head to "connect legs"
+    -- Feet positioned below head, top 16px are expected to overflow behind head to "connect legs"
     self.rightFootSprite:setZIndex(Z_INDEX.KEEBO_FEET)
     -- Get bottom of head y coordinates
     -- TODO: when merging these all into one object, position of all parts should be updated relative to head
     local headBottomEdgeY = self.headSprite.y + (self.headSprite.height // 2)
-    -- TODO: figure out spacing between feet
-    local marginBetweenFeet = 4
+    -- Space between legs
+    local marginBetweenFeet = 6
     -- Flip right foot to create left foot image
     self.leftFootSprite = self.rightFootSprite:copy()
     self.leftFootSprite:setImageFlip(gfx.kImageFlippedX)
-    -- Position feet starting at 1/3 down the image vertically, on the side that faces the center of the head
-    self.leftFootSprite:setCenter(1.0, 1/3)
-    self.rightFootSprite:setCenter(0, 1/3)
+    -- Position feet starting at 0.5 down the image vertically, on the side that faces the center of the head
+    self.leftFootSprite:setCenter(1.0, 0.5)
+    self.rightFootSprite:setCenter(0, 0.5)
     -- Place below head with margin in between feet
     self.leftFootSprite:moveTo(self.headSprite.x - (marginBetweenFeet // 2), headBottomEdgeY)
     self.rightFootSprite:moveTo(self.headSprite.x + (marginBetweenFeet // 2), headBottomEdgeY)
